@@ -33,35 +33,6 @@
       }
     },
     {
-      "description": "Booking solicita reservar R101",
-      "request": {
-        "method": "POST",
-        "path": "/rooms/R101/reserve"
-      },
-      "response": {
-        "body": {
-          "reserved": true,
-          "roomId": "R101",
-          "status": "HELD"
-        },
-        "headers": {
-          "Content-Type": "application/json"
-        },
-        "matchingRules": {
-          "$.body.reserved": {
-            "match": "type"
-          },
-          "$.body.roomId": {
-            "match": "type"
-          },
-          "$.body.status": {
-            "match": "type"
-          }
-        },
-        "status": 200
-      }
-    },
-    {
       "description": "Booking consulta habitación inexistente",
       "request": {
         "method": "GET",
@@ -116,15 +87,44 @@
         },
         "status": 200
       }
+    },
+    {
+      "description": "Booking solicita reservar R101",
+      "request": {
+        "method": "POST",
+        "path": "/rooms/R101/reserve"
+      },
+      "response": {
+        "body": {
+          "reserved": true,
+          "roomId": "R101",
+          "status": "HELD"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "$.body.reserved": {
+            "match": "type"
+          },
+          "$.body.roomId": {
+            "match": "type"
+          },
+          "$.body.status": {
+            "match": "type"
+          }
+        },
+        "status": 200
+      }
     }
   ],
   "metadata": {
     "pact-js": {
-      "version": "13.2.0"
+      "version": "17.1.4"
     },
     "pactRust": {
-      "ffi": "0.4.22",
-      "models": "1.2.3"
+      "ffi": "0.5.8",
+      "models": "1.3.16"
     },
     "pactSpecification": {
       "version": "2.0.0"

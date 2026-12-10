@@ -52,6 +52,8 @@ npm run test:stress
 npm run test:spike
 ```
 
+Los scripts crean `artifacts/` mediante Node.js para funcionar tanto en Windows como en Linux/macOS. En Windows buscan k6 en el PATH o en `C:\Program Files\k6\k6.exe`. En PowerShell escribe el comando sin una barra invertida final: `npm run test:smoke`.
+
 Las pruebas apuntan por defecto a loopback. Para un ambiente aislado autorizado se puede definir `BASE_URL`. Smoke es el único perfil que CI ejecuta automáticamente. Los resultados locales de los cuatro perfiles están en `qa-deliverables/05-performance/performance-results.md` y sus JSON de resumen en `qa-deliverables/05-performance/results/`. Los umbrales son objetivos académicos provisionales. El estado in-memory ofrece solo dos habitaciones disponibles, por lo que las reservas posteriores se convierten en conflictos esperados; reiniciar la app antes de cada corrida.
 
 ## GitHub Actions
