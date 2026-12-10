@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Variables y configuración local
+.env
+.env.*
+!.env.example
+
+# Logs y archivos temporales
+*.log
+npm-debug.log*
+.DS_Store
+
+# Reportes generados por pruebas
+artifacts/
+playwright-report/
+test-results/
+coverage/
+
+# Archivos fuente proporcionados para el proyecto (no publicar)
+docs/*.docx
+docs/.~lock.*
+
+# Guía local de exposición; contiene notas personales
+docs/RM.md

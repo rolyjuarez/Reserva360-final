@@ -1,0 +1,34 @@
+{
+  "name": "reserva360-proyecto-final",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicacion base Reserva360 y estrategia automatizada de QA",
+  "main": "src/dev.js",
+  "scripts": {
+    "start": "node src/dev.js",
+    "start:gateway": "node src/gateway.js",
+    "start:inventory": "node src/inventory.js",
+    "start:booking": "node src/booking.js",
+    "test:integration": "playwright test --config=playwright.integration.config.js",
+    "test:contract:consumer": "node --test contratos/consumer.pact.test.js",
+    "test:contract:provider": "node contratos/provider.verify.js",
+    "test:contract": "npm run test:contract:consumer && npm run test:contract:provider",
+    "test:ui": "playwright test --config=ui/playwright.config.js",
+    "test": "npm run test:integration && npm run test:contract && npm run test:ui",
+    "test:smoke": "mkdir -p artifacts && k6 run -e K6_SCENARIO=smoke --summary-export=artifacts/k6-smoke-summary.json performance/reserva360.js",
+    "test:load": "mkdir -p artifacts && k6 run -e K6_SCENARIO=load --summary-export=artifacts/k6-load-summary.json performance/reserva360.js",
+    "test:stress": "mkdir -p artifacts && k6 run -e K6_SCENARIO=stress --summary-export=artifacts/k6-stress-summary.json performance/reserva360.js",
+    "test:spike": "mkdir -p artifacts && k6 run -e K6_SCENARIO=spike --summary-export=artifacts/k6-spike-summary.json performance/reserva360.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@pact-foundation/pact": "^13.2.0",
+    "playwright": "1.65.2"
+  }
+}

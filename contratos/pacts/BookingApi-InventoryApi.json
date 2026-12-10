@@ -1,0 +1,136 @@
+{
+  "consumer": {
+    "name": "BookingApi"
+  },
+  "interactions": [
+    {
+      "description": "Booking consulta disponibilidad y reserva R101",
+      "request": {
+        "method": "GET",
+        "path": "/rooms/R101/availability"
+      },
+      "response": {
+        "body": {
+          "available": true,
+          "checkedAt": "2026-12-01T12:00:00.000Z",
+          "roomId": "R101"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "$.body.available": {
+            "match": "type"
+          },
+          "$.body.checkedAt": {
+            "match": "type"
+          },
+          "$.body.roomId": {
+            "match": "type"
+          }
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "Booking solicita reservar R101",
+      "request": {
+        "method": "POST",
+        "path": "/rooms/R101/reserve"
+      },
+      "response": {
+        "body": {
+          "reserved": true,
+          "roomId": "R101",
+          "status": "HELD"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "$.body.reserved": {
+            "match": "type"
+          },
+          "$.body.roomId": {
+            "match": "type"
+          },
+          "$.body.status": {
+            "match": "type"
+          }
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "Booking consulta habitación inexistente",
+      "request": {
+        "method": "GET",
+        "path": "/rooms/R999/availability"
+      },
+      "response": {
+        "body": {
+          "error": {
+            "code": "ROOM_NOT_FOUND",
+            "message": "mensaje del proveedor"
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "$.body.error.code": {
+            "match": "type"
+          },
+          "$.body.error.message": {
+            "match": "type"
+          }
+        },
+        "status": 404
+      }
+    },
+    {
+      "description": "Booking consulta habitación ocupada",
+      "request": {
+        "method": "GET",
+        "path": "/rooms/R103/availability"
+      },
+      "response": {
+        "body": {
+          "available": false,
+          "checkedAt": "2026-12-01T12:00:00.000Z",
+          "roomId": "R103"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "$.body.available": {
+            "match": "type"
+          },
+          "$.body.checkedAt": {
+            "match": "type"
+          },
+          "$.body.roomId": {
+            "match": "type"
+          }
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-js": {
+      "version": "13.2.0"
+    },
+    "pactRust": {
+      "ffi": "0.4.22",
+      "models": "1.2.3"
+    },
+    "pactSpecification": {
+      "version": "2.0.0"
+    }
+  },
+  "provider": {
+    "name": "InventoryApi"
+  }
+}

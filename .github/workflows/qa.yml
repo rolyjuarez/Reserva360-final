@@ -1,0 +1,70 @@
+name: Reserva360 QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Validate JavaScript syntax
+        run: |
+          node --check src/booking.js
+          node --check src/inventory.js
+          node --check src/gateway.js
+          node --check integracion/booking-inventory.integration.spec.js
+          node --check contratos/consumer.pact.test.js
+          node --check contratos/provider.verify.js
+          node --check ui/reserva360.ui.spec.js
+      - name: Integration suite
+        run: npm run test:integration
+      - name: Pact consumer and provider verification
+        run: npm run test:contract
+      - name: UI suite
+        run: npm run test:ui
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+      - name: Start isolated app for performance smoke
+        run: |
+          mkdir -p artifacts
+          npm start > artifacts-app.log 2>&1 &
+          echo $! > app.pid
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3000/api/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat artifacts-app.log
+          exit 1
+      - name: k6 smoke Quality Gate
+        run: k6 run -e K6_SCENARIO=smoke --summary-export=artifacts/k6-smoke-summary.json performance/reserva360.js
+      - name: Stop app
+        if: always()
+        run: if [ -f app.pid ]; then kill "$(cat app.pid)" || true; fi
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reserva360-qa-reports
+          if-no-files-found: warn
+          path: |
+            artifacts/
+            playwright-report/
+            test-results/
+            artifacts-app.log
