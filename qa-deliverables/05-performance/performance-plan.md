@@ -1,6 +1,6 @@
 # Rendimiento k6 — Reserva360
   
-## Escenarios
+## Escenarios  
 
 | Perfil | Carga propuesta | Duración | Ejecución |
 |---|---:|---:|---|
