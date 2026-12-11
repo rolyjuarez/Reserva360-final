@@ -14,7 +14,7 @@ Se ejecutó k6 v1.8.3 contra `http://127.0.0.1:3000`, con la aplicación local r
 | Spike | 40 | 3 min | 16,317 | 5,439 | 5,437 | 9.23 ms | 13.43 ms | 0.00% | 100% (32,634/32,634) | PASS |
 
 **Thresholds comparados:** `http_req_failed <1%`; p95 de GET rooms `<800 ms`; p95 booking `<1500 ms`; `checks >99%`. Los cuatro perfiles cumplieron todos los thresholds observados en la salida final de k6.
-
+   
 ## Interpretación
 
 - En el ambiente local medido, el tiempo de respuesta p95 se mantuvo muy por debajo de los umbrales académicos: el máximo p95 GET fue 9.23 ms y el máximo p95 booking fue 15.83 ms.
